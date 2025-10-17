@@ -1,0 +1,150 @@
+/* -------------------
+   Reset e fundo branco
+------------------- */
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #bfc2f1; /* fundo branco total */
+  font-family: Arial, sans-serif;
+}
+
+#root {
+  min-height: 100%;
+}
+
+/* -------------------
+   Container principal
+------------------- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* -------------------
+   Banner
+------------------- */
+.banner img {
+  width: 1050px;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* -------------------
+   Categorias lado a lado
+------------------- */
+.categorias {
+  display: flex;               /* ativa flexbox */
+  justify-content: center;     /* centraliza horizontalmente */
+  align-items: center;         /* alinha verticalmente */
+  gap: 15px;                   /* espaço entre os botões */
+  flex-wrap: wrap;             /* permite quebrar linha em telas menores */
+  margin: 20px 0;
+}
+
+.categoria {
+  cursor: pointer;
+  width: 350px;                /* largura fixa */
+  height: 40px;                /* altura fixa */
+  display: flex;               
+  align-items: center;         /* centraliza verticalmente */
+  justify-content: center;     /* centraliza horizontalmente */
+  border-radius: 6px;
+  background-color: #0a0020;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  white-space: nowrap;         /* evita quebra de linha no texto do botão */
+  transition: background-color 0.3s;
+}
+
+.categoria:hover {
+  background-color: #35004b;
+}
+
+/* -------------------
+   Cards em 2 colunas
+------------------- */
+.cards-wrapper {
+  display: grid;                           /* grid layout */
+  grid-template-columns: repeat(2, 1fr);   /* 2 colunas iguais */
+  gap: 20px;                               /* espaço entre os cards */
+  margin-top: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: row-reverse; /* coloca a imagem à direita */
+  align-items: center;
+  gap: 10px;
+  background-color: #dfd3ea;
+  border-radius: 10px;
+  padding: 10px;
+  width: 500px;
+  box-shadow: 0 2px 4px rgba(204, 70, 70, 0.1);
+  transition: transform 0.2s;
+}
+
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.card img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.card-text h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: #000;
+}
+
+.card-text p {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: #333;
+}
+
+.card-text .preco {
+  font-weight: bold;      /* preço em negrito */
+  color: #00050a;
+}
+
+/* -------------------
+   Responsividade
+------------------- */
+@media (max-width: 768px) {
+  .cards-wrapper {
+    grid-template-columns: 1fr;   /* 1 coluna no mobile */
+    gap: 15px;
+  }
+
+  .card {
+    flex-direction: column;       /* imagem em cima do texto */
+    align-items: flex-start;
+  }
+
+  .card img {
+    width: 100%;
+    height: auto;
+  }
+
+  .categorias {
+    gap: 10px;
+    justify-content: center;
+  }
+}
